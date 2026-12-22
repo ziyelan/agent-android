@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  python-tests:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install package
+        run: pip install -e .
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -p "test_*.py" -v
+      - name: Run CLI --help checks
+        run: |
+          agent-android --help
+          phone-remote --help
+      - name: Run MCP stdio smoke test
+        run: python tests/mcp_smoke.py
+
+  phone-bridge-go:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: phone-bridge/go.mod
+      - name: Vet & run Go security unit tests
+        working-directory: phone-bridge
+        run: |
+          go vet ./...
+          go test -v ./...
+      - name: Cross-compile linux/arm64 static binary
+        working-directory: phone-bridge
+        env:
+          CGO_ENABLED: "0"
+          GOOS: linux
+          GOARCH: arm64
+        run: |
+          go build -trimpath -ldflags "-s -w" -o phone-remote .
+          ls -lh phone-remote

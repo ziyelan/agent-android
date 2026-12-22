@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "agent-android": {
+      "command": "python",
+      "args": [
+        "-m",
+        "agent_android",
+        "mcp"
+      ],
+      "env": {
+        "PYTHONUTF8": "1",
+        "AGENT_ANDROID_ADB": "/path/to/adb",
+        "AGENT_ANDROID_REMOTE_CONFIG": "/path/to/remote_devices.json"
+      }
+    }
+  }
+}

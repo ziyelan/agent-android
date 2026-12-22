@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-android"
+version = "1.0.0"
+description = "Semantic Android UI automation via Accessibility Tree (@eN refs), Set-of-Marks (SoM) vision fallback, MCP server, and USB/Tailscale SSH failover."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+keywords = ["android", "mcp", "ai-agent", "automation", "uiautomator2", "tailscale", "adb", "som"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Testing",
+]
+dependencies = [
+    "lxml>=5.0.0",
+    "mcp>=1.2.0",
+    "Pillow>=10.0.0",
+    "uiautomator2>=3.2.0",
+]
+
+[project.scripts]
+agent-android = "agent_android.cli:main"
+phone-remote = "agent_android.phone_remote_cli:main"
+
+[tool.setuptools.packages.find]
+include = ["agent_android*"]

@@ -1,0 +1,18 @@
+{
+  "devices": [
+    {
+      "serial": "YOUR_DEVICE_SERIAL",
+      "model": "Pixel_Demo",
+      "aliases": [
+        "pixel",
+        "primary"
+      ],
+      "host": "100.64.0.10",
+      "port": 8022,
+      "user": "root",
+      "key_file": "~/.ssh/id_ed25519",
+      "connect_timeout": 6,
+      "default": true
+    }
+  ]
+}

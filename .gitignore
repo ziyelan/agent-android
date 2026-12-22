@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+.pytest_cache/
+
+# Local runtime state & private device configs
+state/
+remote_devices.json
+authorized_keys
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+
+# Go build outputs
+phone-bridge/phone-remote
+phone-bridge/phone-remote.exe
+phone-bridge/*.png
+phone-bridge/*.log
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
